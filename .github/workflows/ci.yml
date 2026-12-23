@@ -6,11 +6,16 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
-  lint-and-test:
+  lint-test-sonar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
@@ -27,5 +32,10 @@ jobs:
       - name: Lint with Ruff
         run: ruff check .
 
-      - name: Run tests with Pytest
+      - name: Run tests with Pytest & Coverage
         run: pytest --cov=src --cov-report=xml
+
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
