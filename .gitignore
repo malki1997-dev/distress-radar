@@ -8,3 +8,5 @@ storage/
 apify_storage/
 data/
 .DS_Store
+.coverage
+coverage.xml
