@@ -1,0 +1,77 @@
+{
+    "title": "Distress Radar Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "description": "Filter official corporate distress and insolvency signals (France MVP - legal entities only, Zero-PII).",
+    "properties": {
+        "mode": {
+            "title": "Mode",
+            "type": "string",
+            "description": "Query mode: 'search' returns latest distress events; 'watchlist_check' checks specific SIREN IDs.",
+            "editor": "select",
+            "enum": ["search", "watchlist_check"],
+            "enumTitles": ["Search latest events", "Watchlist check (by entity ID)"],
+            "default": "search",
+            "prefill": "search"
+        },
+        "max_events": {
+            "title": "Max Events",
+            "type": "integer",
+            "description": "Maximum number of normalized events to return (1 to 100).",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "prefill": 20
+        },
+        "event_types": {
+            "title": "Event Types",
+            "type": "array",
+            "description": "Optional filter by canonical distress event type. Leave empty to include all types.",
+            "editor": "select",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "enum": [
+                    "LIQUIDATION_JUDICIAIRE",
+                    "REDRESSEMENT_JUDICIAIRE",
+                    "SAUVEGARDE",
+                    "PLAN_DE_CESSION",
+                    "PLAN_DE_REDRESSEMENT",
+                    "PLAN_DE_SAUVEGARDE",
+                    "CLOTURE_INSUFFISANCE_ACTIF",
+                    "DEPOT_ETAT_CREANCES",
+                    "OTHER_INSOLVENCY"
+                ],
+                "enumTitles": [
+                    "Liquidation judiciaire",
+                    "Redressement judiciaire",
+                    "Sauvegarde",
+                    "Plan de cession",
+                    "Plan de redressement",
+                    "Plan de sauvegarde",
+                    "Cloture pour insuffisance d'actif",
+                    "Depot de l'etat des creances",
+                    "Other insolvency notice"
+                ]
+            },
+            "default": []
+        },
+        "sector_prefix": {
+            "title": "Sector Prefix (NAF/APE)",
+            "type": "string",
+            "description": "Optional exact prefix filter on sector code (e.g. '62' for IT or '49.41' for road freight).",
+            "editor": "textfield",
+            "example": "62.01"
+        },
+        "entity_ids": {
+            "title": "Entity IDs (SIREN)",
+            "type": "array",
+            "description": "Optional list of 9-digit French SIREN numbers (required for watchlist_check mode).",
+            "editor": "stringList",
+            "example": ["901511568"],
+            "default": []
+        }
+    },
+    "required": []
+}

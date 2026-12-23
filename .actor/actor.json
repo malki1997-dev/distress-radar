@@ -1,0 +1,20 @@
+{
+    "actorSpecification":  1,
+    "name":  "distress-radar-fr",
+    "title":  "Distress Radar France - Zero-PII Corporate Insolvency Signals",
+    "description":  "Normalized, Zero-PII corporate distress and insolvency events from official French registries (BODACC + DINUM API Recherche d\u0027Entreprises). Legal entities only with deterministic SHA-256 event_id.",
+    "version":  "0.1",
+    "dockerfile":  "../Dockerfile",
+    "input":  "./input_schema.json",
+    "defaultRunOptions":  {
+                              "build":  "latest",
+                              "timeoutSecs":  300,
+                              "memoryMbytes":  512
+                          },
+    "output":  "./output_schema.json",
+    "storages":  {
+                     "dataset":  "./dataset_schema.json"
+                 },
+    "minMemoryMbytes":  256,
+    "maxMemoryMbytes":  512
+}

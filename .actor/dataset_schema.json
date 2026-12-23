@@ -1,0 +1,60 @@
+{
+    "actorSpecification":  1,
+    "fields":  {
+
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Distress Signals Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "event_date",
+                                                                         "event_type",
+                                                                         "entity_id",
+                                                                         "court_or_authority",
+                                                                         "country",
+                                                                         "attribution",
+                                                                         "event_id",
+                                                                         "ingested_at"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "event_date":  {
+                                                                                         "label":  "Event Date",
+                                                                                         "format":  "date"
+                                                                                     },
+                                                                      "event_type":  {
+                                                                                         "label":  "Event Type",
+                                                                                         "format":  "text"
+                                                                                     },
+                                                                      "entity_id":  {
+                                                                                        "label":  "Entity ID (SIREN)",
+                                                                                        "format":  "text"
+                                                                                    },
+                                                                      "court_or_authority":  {
+                                                                                                 "label":  "Court / Authority",
+                                                                                                 "format":  "text"
+                                                                                             },
+                                                                      "country":  {
+                                                                                      "label":  "Country",
+                                                                                      "format":  "text"
+                                                                                  },
+                                                                      "attribution":  {
+                                                                                          "label":  "Source",
+                                                                                          "format":  "text"
+                                                                                      },
+                                                                      "event_id":  {
+                                                                                       "label":  "Event ID",
+                                                                                       "format":  "text"
+                                                                                   },
+                                                                      "ingested_at":  {
+                                                                                          "label":  "Ingested At",
+                                                                                          "format":  "date"
+                                                                                      }
+                                                                  }
+                                               }
+                               }
+              }
+}

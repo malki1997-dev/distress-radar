@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Distress Radar France Output",
+  "properties": {
+    "signals": {
+      "type": "string",
+      "title": "Normalized distress signals",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
