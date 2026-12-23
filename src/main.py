@@ -4,7 +4,7 @@ import asyncio
 import hashlib
 import os
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from apify import Actor
@@ -157,7 +157,7 @@ async def main() -> None:
                     "charge_event": None,
                     "charge_count": 0,
                     "note": "No valid 9-digit SIREN provided for watchlist_check.",
-                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "generated_at": datetime.now(UTC).isoformat(),
                 },
             )
             return
@@ -224,7 +224,7 @@ async def main() -> None:
             {
                 "source": "BODACC",
                 "last_dateparution": latest_pub,
-                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "updated_at": datetime.now(UTC).isoformat(),
             },
         )
         await Actor.set_value(
@@ -238,7 +238,7 @@ async def main() -> None:
                 "skipped_enrichment_miss": batch.stats.skipped_enrichment_miss,
                 "charge_event": charge_event if charge_count > 0 else None,
                 "charge_count": charge_count,
-                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "generated_at": datetime.now(UTC).isoformat(),
             },
         )
 

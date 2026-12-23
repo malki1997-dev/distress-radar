@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -76,7 +76,7 @@ class DistressEvent(BaseModel):
     entity: EntityMetadata
     zero_pii_verified: Literal[True] = True
     attribution: str
-    ingested_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    ingested_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @field_validator("entity_id")
     @classmethod
@@ -110,7 +110,7 @@ class SilverFRBatch(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     attribution: str = (
         "DILA - BODACC (Licence Ouverte 2.0) | DINUM - API Recherche d'Entreprises (Licence Ouverte 2.0)"
     )

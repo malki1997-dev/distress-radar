@@ -8,7 +8,7 @@ import re
 import time
 import unicodedata
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -380,7 +380,7 @@ def save_checkpoint(latest_pub_date: date | None) -> None:
     checkpoint = {
         "source": "BODACC",
         "last_dateparution": latest_pub_date.isoformat() if latest_pub_date else None,
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(UTC).isoformat(),
     }
     CHECKPOINT_FILE.write_text(json.dumps(checkpoint, indent=2), encoding="utf-8")
 
@@ -481,7 +481,7 @@ async def run_fr_ingestion(limit: int = 20, since_date: str | None = None) -> Si
                     entity=corp_info["entity"],
                     attribution=ATTRIBUTION,
                 )
-            except Exception as exc:
+            except (ValueError, TypeError) as exc:
                 logger.warning("Validation failed for SIREN=%s: %s", siren, exc)
                 stats.skipped_validation_error += 1
                 continue

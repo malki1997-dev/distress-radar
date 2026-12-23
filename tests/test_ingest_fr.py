@@ -80,19 +80,19 @@ def test_build_event_id_is_deterministic() -> None:
 
 def test_schema_rejects_extra_pii_and_bad_siren() -> None:
     eid = build_event_id("FR", "901511568", "BODACC", "rec-1", "REDRESSEMENT_JUDICIAIRE", date(2026, 12, 15))
-    base = dict(
-        event_id=eid,
-        country="FR",
-        entity_id="901511568",
-        legal_name="PACKTIC",
-        source="BODACC",
-        source_record_id="rec-1",
-        event_type="REDRESSEMENT_JUDICIAIRE",
-        event_date=date(2026, 12, 15),
-        publication_date=date(2026, 12, 18),
-        entity=EntityMetadata(legal_form_code="5710", sector_code="62.01Z"),
-        attribution="DILA",
-    )
+    base = {
+        'event_id': eid,
+        'country': "FR",
+        'entity_id': "901511568",
+        'legal_name': "PACKTIC",
+        'source': "BODACC",
+        'source_record_id': "rec-1",
+        'event_type': "REDRESSEMENT_JUDICIAIRE",
+        'event_date': date(2026, 12, 15),
+        'publication_date': date(2026, 12, 18),
+        'entity': EntityMetadata(legal_form_code="5710", sector_code="62.01Z"),
+        'attribution': "DILA",
+    }
 
     with pytest.raises(ValidationError):
         DistressEvent(**{**base, "dirigeants": [{"nom": "DUPONT"}]})
