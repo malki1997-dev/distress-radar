@@ -6,6 +6,11 @@
       "type": "string",
       "title": "Normalized distress signals",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "run_summary": {
+      "type": "string",
+      "title": "Run summary and ingestion stats",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
     }
   }
 }
