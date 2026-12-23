@@ -34,3 +34,16 @@ For bug reports, missing fields, or feature requests, open an issue in the Actor
 
 - [Latest Liquidations Judiciaires France (BODACC Zero-PII)](https://apify.com/veridata_io/distress-radar-fr/examples/latest-liquidations-judiciaires-france-bodacc-zero-pii)
 - [French Company Insolvency Lookup by SIREN (BODACC Zero-PII)](https://apify.com/veridata_io/distress-radar-fr/examples/french-company-insolvency-lookup-by-siren-bodacc-zero-pii)
+
+## Use with AI Agents (MCP Ready)
+
+Connect **Distress Radar France** directly to **Claude**, **Cursor**, or any MCP-compatible AI client — zero code or server setup required.
+
+**Remote MCP Server URL:**
+`https://mcp.apify.com/?tools=veridata_io/distress-radar-fr`
+
+### Quick Setup in Claude
+1. Go to **Settings -> Connectors -> Add custom connector**.
+2. Paste the URL above and authorize with your Apify account.
+3. Try a prompt:
+   > *"Run `veridata_io/distress-radar-fr` with `mode: "search"` and `max_events: 5`, and return the SIREN, legal name, event type, and publication date in a table."*
