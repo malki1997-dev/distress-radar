@@ -25,7 +25,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --only-binary :all: -r requirements.txt
+          pip install --only-binary :all: --require-hashes -r requirements.txt
           pip install --only-binary :all: ruff==0.17.8 pytest-cov==7.1.0
 
       - name: Lint with Ruff

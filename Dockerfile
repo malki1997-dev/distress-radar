@@ -7,7 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN pip install --only-binary :all: -r requirements.txt
+RUN pip install --only-binary :all: --require-hashes -r requirements.txt
 
 COPY src ./src
 
