@@ -26,9 +26,7 @@ def _run_enrichment(siren: str, payload: dict) -> tuple[str, dict | None]:
     async def _go() -> tuple[str, dict | None]:
         transport = httpx.MockTransport(handler)
         async with httpx.AsyncClient(transport=transport) as client:
-            return await enrich_corporate_entity(
-                client, siren, AsyncRateLimiter(0.0), {}
-            )
+            return await enrich_corporate_entity(client, siren, AsyncRateLimiter(0.0), {})
 
     return asyncio.run(_go())
 
@@ -81,17 +79,17 @@ def test_build_event_id_is_deterministic() -> None:
 def test_schema_rejects_extra_pii_and_bad_siren() -> None:
     eid = build_event_id("FR", "901511568", "BODACC", "rec-1", "REDRESSEMENT_JUDICIAIRE", date(2026, 12, 15))
     base = {
-        'event_id': eid,
-        'country': "FR",
-        'entity_id': "901511568",
-        'legal_name': "PACKTIC",
-        'source': "BODACC",
-        'source_record_id': "rec-1",
-        'event_type': "REDRESSEMENT_JUDICIAIRE",
-        'event_date': date(2026, 12, 15),
-        'publication_date': date(2026, 12, 18),
-        'entity': EntityMetadata(legal_form_code="5710", sector_code="62.01Z"),
-        'attribution': "DILA",
+        "event_id": eid,
+        "country": "FR",
+        "entity_id": "901511568",
+        "legal_name": "PACKTIC",
+        "source": "BODACC",
+        "source_record_id": "rec-1",
+        "event_type": "REDRESSEMENT_JUDICIAIRE",
+        "event_date": date(2026, 12, 15),
+        "publication_date": date(2026, 12, 18),
+        "entity": EntityMetadata(legal_form_code="5710", sector_code="62.01Z"),
+        "attribution": "DILA",
     }
 
     with pytest.raises(ValidationError):
@@ -105,8 +103,19 @@ def test_schema_rejects_extra_pii_and_bad_siren() -> None:
     "company",
     [
         {"siren": "111222333", "statut_diffusion": "N", "nature_juridique": "5710", "nom_raison_sociale": "HIDDEN SAS"},
-        {"siren": "111222333", "statut_diffusion": "O", "nature_juridique": "1000", "nom_raison_sociale": "JEAN DUPONT"},
-        {"siren": "111222333", "statut_diffusion": "O", "nature_juridique": "5499", "est_entrepreneur_individuel": True, "nom_raison_sociale": "EI TEST"},
+        {
+            "siren": "111222333",
+            "statut_diffusion": "O",
+            "nature_juridique": "1000",
+            "nom_raison_sociale": "JEAN DUPONT",
+        },
+        {
+            "siren": "111222333",
+            "statut_diffusion": "O",
+            "nature_juridique": "5499",
+            "est_entrepreneur_individuel": True,
+            "nom_raison_sociale": "EI TEST",
+        },
     ],
 )
 def test_enrich_drops_pii_entities(company: dict) -> None:
@@ -136,6 +145,7 @@ def test_enrich_accepts_corporate_and_strips_dirigeants() -> None:
     assert data["legal_name"] == "PACKTIC"
     assert "dirigeants" not in str(data)
     assert "PRIVATE" not in str(data)
+
 
 @pytest.mark.parametrize(
     "nature,expected",
