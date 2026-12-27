@@ -67,7 +67,8 @@ async def main() -> None:
 
         run_id = os.environ.get("APIFY_ACTOR_RUN_ID") or "local"
         Actor.log.info(
-            "Starting Distress Radar FR | mode=%s max_events=%s fetch_limit=%s date_from=%s date_to=%s depts=%s run_id=%s",
+            "Starting Distress Radar FR | mode=%s max_events=%s fetch_limit=%s "
+            "date_from=%s date_to=%s depts=%s run_id=%s",
             mode,
             query.max_events,
             query.fetch_limit,
@@ -81,7 +82,8 @@ async def main() -> None:
 
         if result.total_batch_events == 0:
             Actor.log.warning(
-                "ALERT: FR ingestion returned 0 corporate events (possible upstream schema drift, strict filters, or outage)."
+                "ALERT: FR ingestion returned 0 corporate events "
+                "(possible upstream schema drift, strict filters, or outage)."
             )
 
         payloads = [ev.model_dump(mode="json") for ev in result.events]

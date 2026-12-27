@@ -46,7 +46,7 @@ def test_short_hash_is_order_independent() -> None:
 def test_clamp_max_events_and_fetch_limit() -> None:
     assert clamp_max_events("invalid") == 20
     assert clamp_max_events(-5) == 1
-    assert clamp_max_events(500) == 100
+    assert clamp_max_events(50000) == 10000
     assert compute_fetch_limit(10, has_filters=False) == 20
     assert compute_fetch_limit(10, has_filters=True) == 100
 
