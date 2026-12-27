@@ -17,6 +17,37 @@ Configure your run directly from the **Input** tab in Apify Console. Supported r
 
 Results are pushed as normalized JSON items to the default Apify dataset, accessible via the **Output** tab or the API dataset URL exposed in the Actor Output schema.
 
+### Output Example (Zero-PII JSON)
+
+Each dataset item represents one normalized, **GDPR-safe** French corporate distress signal (legal entities only, no personal data):
+
+```json
+{
+  "event_id": "0bee153ff57f1cc0bcd5204b4ecbfffc08a8542be40a120a235a97e3aeaef0be",
+  "country": "FR",
+  "entity_id": "901511568",
+  "legal_name": "PACKTIC",
+  "source": "BODACC",
+  "source_record_id": "54630123c6bae8d1045146ce9c0458246c8c402a",
+  "event_type": "CLOTURE_INSUFFISANCE_ACTIF",
+  "event_date": "2026-12-15",
+  "publication_date": "2026-12-18",
+  "court_or_authority": "Greffe du Tribunal de Commerce de Grenoble",
+  "raw_notice_label": "Jugement de clôture pour insuffisance d'actif | Jugement de clôture | Avis initial",
+  "source_url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202602433233",
+  "entity": {
+    "legal_form_code": "5710",
+    "sector_code": "62.01Z",
+    "admin_status": "C",
+    "postal_code": "38000",
+    "city": "GRENOBLE",
+    "region_or_dept": "38"
+  },
+  "zero_pii_verified": true,
+  "attribution": "DILA - BODACC (Licence Ouverte 2.0) & DINUM API Recherche d'Entreprises",
+  "ingested_at": "2026-12-19T20:03:31.189359Z"
+}
+```
 ## Pricing (Pay-Per-Event)
 
 Platform usage costs are included (`User pays platform usage costs: No`).
