@@ -28,6 +28,10 @@ async def main() -> None:
             event_types=actor_input.get("event_types"),
             entity_ids=actor_input.get("entity_ids"),
             sector_prefix=actor_input.get("sector_prefix"),
+            published_within_days=actor_input.get("published_within_days"),
+            date_from=actor_input.get("date_from"),
+            date_to=actor_input.get("date_to"),
+            departments=actor_input.get("departments"),
         )
 
         if query.bad_types:
@@ -38,6 +42,10 @@ async def main() -> None:
             Actor.log.warning("entity_ids truncated to max %s unique SIRENs.", MAX_ENTITY_IDS)
         if query.bad_sector:
             Actor.log.warning("Ignored invalid sector_prefix (expected NAF prefix): %r", query.bad_sector)
+        if query.bad_departments:
+            Actor.log.warning("Ignored invalid departments: %s", query.bad_departments)
+        if query.bad_dates:
+            Actor.log.warning("Ignored invalid date filters: %s", query.bad_dates)
 
         if mode == "watchlist_check" and not query.entity_ids:
             Actor.log.warning(
@@ -59,10 +67,13 @@ async def main() -> None:
 
         run_id = os.environ.get("APIFY_ACTOR_RUN_ID") or "local"
         Actor.log.info(
-            "Starting Distress Radar FR | mode=%s max_events=%s fetch_limit=%s run_id=%s",
+            "Starting Distress Radar FR | mode=%s max_events=%s fetch_limit=%s date_from=%s date_to=%s depts=%s run_id=%s",
             mode,
             query.max_events,
             query.fetch_limit,
+            query.date_from,
+            query.date_to,
+            query.departments,
             run_id,
         )
 
@@ -70,7 +81,7 @@ async def main() -> None:
 
         if result.total_batch_events == 0:
             Actor.log.warning(
-                "ALERT: FR ingestion returned 0 corporate events (possible upstream schema drift or outage)."
+                "ALERT: FR ingestion returned 0 corporate events (possible upstream schema drift, strict filters, or outage)."
             )
 
         payloads = [ev.model_dump(mode="json") for ev in result.events]
@@ -117,6 +128,9 @@ async def main() -> None:
                 "mode": mode,
                 "fetched_records": result.stats.fetched_records,
                 "emitted_events": len(payloads),
+                "date_from": query.date_from,
+                "date_to": query.date_to,
+                "departments": query.departments,
                 "skipped_zero_pii": result.stats.skipped_zero_pii,
                 "skipped_no_siren": result.stats.skipped_no_siren,
                 "skipped_enrichment_miss": result.stats.skipped_enrichment_miss,

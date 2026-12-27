@@ -44,7 +44,7 @@ DINUM_CONCURRENCY = 4
 
 MAX_ODS_PAGE_SIZE = 100
 MAX_ODS_OFFSET = 9900
-MAX_INGEST_LIMIT = 1000
+MAX_INGEST_LIMIT = 10000
 
 DATA_BRONZE_DIR = Path("data/bronze")
 DATA_SILVER_DIR = Path("data/silver")
@@ -249,14 +249,25 @@ async def fetch_bodacc_records(
     limiter: AsyncRateLimiter,
     limit: int = 20,
     since_date: str | None = None,
+    until_date: str | None = None,
+    departments: list[str] | None = None,
 ) -> list[tuple[str, dict[str, Any]]]:
     """Fetch recent BODACC collective procedure notices with pagination."""
     safe_limit = max(1, min(int(limit), MAX_INGEST_LIMIT))
     safe_since = validate_since_date(since_date)
+    safe_until = validate_since_date(until_date)
 
-    where_clause = 'familleavis="collective"'
+    where_parts = ['familleavis="collective"']
     if safe_since:
-        where_clause = f'familleavis="collective" AND dateparution >= "{safe_since}"'
+        where_parts.append(f'dateparution >= "{safe_since}"')
+    if safe_until:
+        where_parts.append(f'dateparution <= "{safe_until}"')
+    if departments:
+        clean_depts = [d.strip().upper() for d in departments if d and d.strip()]
+        if clean_depts:
+            dept_expr = " OR ".join(f'numerodepartement="{d}"' for d in clean_depts)
+            where_parts.append(f"({dept_expr})")
+    where_clause = " AND ".join(where_parts)
 
     collected: list[tuple[str, dict[str, Any]]] = []
     offset = 0
@@ -365,6 +376,8 @@ async def enrich_corporate_entity(
             legal_form_code=nature_juridique,
             sector_code=company.get("activite_principale"),
             admin_status=company.get("etat_administratif"),
+            company_category=company.get("categorie_entreprise"),
+            workforce_range=company.get("tranche_effectif_salarie"),
             postal_code=siege.get("code_postal"),
             city=siege.get("libelle_commune"),
             region_or_dept=siege.get("departement"),
@@ -385,7 +398,12 @@ def save_checkpoint(latest_pub_date: date | None) -> None:
     CHECKPOINT_FILE.write_text(json.dumps(checkpoint, indent=2), encoding="utf-8")
 
 
-async def run_fr_ingestion(limit: int = 20, since_date: str | None = None) -> SilverFRBatch:
+async def run_fr_ingestion(
+    limit: int = 20,
+    since_date: str | None = None,
+    until_date: str | None = None,
+    departments: list[str] | None = None,
+) -> SilverFRBatch:
     stats = IngestionStats()
     deduped_events: dict[str, DistressEvent] = {}
     enrichment_cache: dict[str, tuple[str, dict[str, Any] | None]] = {}
@@ -399,7 +417,12 @@ async def run_fr_ingestion(limit: int = 20, since_date: str | None = None) -> Si
 
     async with httpx.AsyncClient(timeout=timeout, headers=headers) as client:
         records = await fetch_bodacc_records(
-            client, bodacc_limiter, limit=limit, since_date=since_date
+            client,
+            bodacc_limiter,
+            limit=limit,
+            since_date=since_date,
+            until_date=until_date,
+            departments=departments,
         )
         stats.fetched_records = len(records)
 

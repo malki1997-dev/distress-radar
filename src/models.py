@@ -26,8 +26,30 @@ DistressEventType = Literal[
     "OTHER_INSOLVENCY",
 ]
 
+DISTRESS_LEVEL_MAP: dict[str, int] = {
+    "LIQUIDATION_JUDICIAIRE": 5,
+    "CLOTURE_INSUFFISANCE_ACTIF": 5,
+    "COMPULSORY_LIQUIDATION": 5,
+    "REDRESSEMENT_JUDICIAIRE": 4,
+    "PLAN_DE_CESSION": 4,
+    "IN_ADMINISTRATION": 4,
+    "VOLUNTARY_LIQUIDATION": 4,
+    "WINDING_UP_PETITION": 4,
+    "SAUVEGARDE": 3,
+    "OTHER_INSOLVENCY": 3,
+    "PLAN_DE_REDRESSEMENT": 2,
+    "PLAN_DE_SAUVEGARDE": 2,
+    "DEPOT_ETAT_CREANCES": 2,
+    "ACCOUNTS_OVERDUE": 1,
+}
+
 FR_SIREN_RE = re.compile(r"^\d{9}$")
 UK_COMPANY_RE = re.compile(r"^[A-Z0-9]{8}$")
+
+
+def compute_distress_level(event_type: str) -> int:
+    """Return normalized severity score (1=low, 5=critical/liquidation)."""
+    return DISTRESS_LEVEL_MAP.get(event_type, 3)
 
 
 def build_event_id(
@@ -48,9 +70,11 @@ class EntityMetadata(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    legal_form_code: str | None = None  # FR: INSEE nature_juridique | UK: company type
-    sector_code: str | None = None      # FR: NAF/APE | UK: SIC
-    admin_status: str | None = None     # FR: A/C | UK: active/liquidation/etc.
+    legal_form_code: str | None = None    # FR: INSEE nature_juridique | UK: company type
+    sector_code: str | None = None        # FR: NAF/APE | UK: SIC
+    admin_status: str | None = None       # FR: A/C | UK: active/liquidation/etc.
+    company_category: str | None = None   # FR DINUM: PME, ETI, GE
+    workforce_range: str | None = None    # FR DINUM: tranche_effectif_salarie (INSEE code)
     postal_code: str | None = None
     city: str | None = None
     region_or_dept: str | None = None
@@ -68,6 +92,12 @@ class DistressEvent(BaseModel):
     source: DataSource
     source_record_id: str = Field(..., min_length=1)
     event_type: DistressEventType
+    distress_level: int | None = Field(
+        default=None,
+        ge=1,
+        le=5,
+        description="Normalized severity score from 1 (early warning) to 5 (critical/liquidation).",
+    )
     event_date: date
     publication_date: date
     court_or_authority: str | None = None
@@ -89,6 +119,8 @@ class DistressEvent(BaseModel):
             raise ValueError(f"Invalid FR SIREN: {self.entity_id!r} (expected 9 digits)")
         if self.country == "UK" and not UK_COMPANY_RE.match(self.entity_id):
             raise ValueError(f"Invalid UK Company Number: {self.entity_id!r} (expected 8 chars)")
+        if self.distress_level is None:
+            self.distress_level = compute_distress_level(self.event_type)
         return self
 
 

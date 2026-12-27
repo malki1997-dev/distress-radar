@@ -2,7 +2,7 @@
     "title": "Distress Radar Input",
     "type": "object",
     "schemaVersion": 1,
-    "description": "Filter official corporate distress and insolvency signals (France MVP - legal entities only, Zero-PII).",
+    "description": "Filter official corporate distress and insolvency signals (France - legal entities only, Zero-PII).",
     "properties": {
         "mode": {
             "title": "Mode",
@@ -17,12 +17,45 @@
         "max_events": {
             "title": "Max Events",
             "type": "integer",
-            "description": "Maximum number of normalized events to return (1 to 100).",
+            "description": "Maximum number of normalized events to return (1 to 10000).",
             "editor": "number",
             "minimum": 1,
-            "maximum": 100,
+            "maximum": 10000,
             "default": 20,
             "prefill": 20
+        },
+        "published_within_days": {
+            "title": "Published Within (Days)",
+            "type": "integer",
+            "description": "Optional rolling window: only return notices published within the last N days (e.g., 7 for weekly monitoring). Ignored if date_from or date_to is set.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 365,
+            "example": 7
+        },
+        "date_from": {
+            "title": "Publication Date From",
+            "type": "string",
+            "description": "Optional start publication date (YYYY-MM-DD, inclusive).",
+            "editor": "textfield",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-12-01"
+        },
+        "date_to": {
+            "title": "Publication Date To",
+            "type": "string",
+            "description": "Optional end publication date (YYYY-MM-DD, inclusive).",
+            "editor": "textfield",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-12-31"
+        },
+        "departments": {
+            "title": "Departments",
+            "type": "array",
+            "description": "Optional filter by French department codes (e.g., '75', '69', '38', '2A'). Leave empty for all of France.",
+            "editor": "stringList",
+            "example": ["75", "69"],
+            "default": []
         },
         "event_types": {
             "title": "Event Types",

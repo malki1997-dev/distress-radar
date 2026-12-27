@@ -3,7 +3,7 @@
     "name":  "distress-radar-fr",
     "title":  "Distress Radar France - Zero-PII Corporate Insolvency Signals",
     "description":  "Use this tool to track French corporate insolvencies (liquidation, redressement judiciaire) by SIREN or NAF sector from BODACC \u0026 DINUM. Normalized, Zero-PII / GDPR-safe feed (legal entities only) with deterministic SHA-256 event_id.",
-    "version":  "0.1",
+    "version":  "0.2",
     "dockerfile":  "../Dockerfile",
     "input":  "./input_schema.json",
     "defaultRunOptions":  {

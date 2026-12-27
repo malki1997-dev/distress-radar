@@ -1,145 +1,196 @@
 {
-  "actorSpecification": 1,
-  "fields": {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "properties": {
-      "event_id": {
-        "type": "string",
-        "description": "Deterministic SHA-256 hash uniquely identifying the insolvency event for idempotent deduplication."
-      },
-      "country": {
-        "type": "string",
-        "description": "ISO 3166-1 alpha-2 country code (FR)."
-      },
-      "entity_id": {
-        "type": "string",
-        "description": "9-digit French SIREN legal entity identifier."
-      },
-      "legal_name": {
-        "type": "string",
-        "description": "Official registered company name (dénomination sociale)."
-      },
-      "source": {
-        "type": "string",
-        "description": "Official registry source (BODACC)."
-      },
-      "source_record_id": {
-        "type": "string",
-        "description": "Original BODACC record identifier."
-      },
-      "event_type": {
-        "type": "string",
-        "description": "Normalized insolvency event type (e.g., LIQUIDATION_JUDICIAIRE, REDRESSEMENT_JUDICIAIRE, SAUVEGARDE, CLOTURE_INSUFFISANCE_ACTIF)."
-      },
-      "event_date": {
-        "type": "string",
-        "description": "Date of the court ruling or insolvency event (YYYY-MM-DD)."
-      },
-      "publication_date": {
-        "type": "string",
-        "description": "Official BODACC publication date (YYYY-MM-DD)."
-      },
-      "court_or_authority": {
-        "type": "string",
-        "description": "Commercial court (Tribunal de Commerce) or authority issuing the notice."
-      },
-      "raw_notice_label": {
-        "type": "string",
-        "description": "Original French BODACC notice label."
-      },
-      "source_url": {
-        "type": "string",
-        "description": "Direct link to the official BODACC notice."
-      },
-      "entity": {
-        "type": "object",
-        "description": "DINUM-enriched legal entity metadata (Zero-PII).",
-        "properties": {
-          "legal_form_code": {
-            "type": "string",
-            "description": "INSEE legal form code (catégorie juridique, e.g., 5710 for SAS)."
-          },
-          "sector_code": {
-            "type": "string",
-            "description": "French NAF / APE activity code (e.g., 62.01Z)."
-          },
-          "admin_status": {
-            "type": "string",
-            "description": "Administrative status (A = Active, C = Ceased)."
-          },
-          "postal_code": {
-            "type": "string",
-            "description": "Registered office postal code."
-          },
-          "city": {
-            "type": "string",
-            "description": "Registered office city."
-          },
-          "region_or_dept": {
-            "type": "string",
-            "description": "French department code (e.g., 38, 75)."
-          }
-        }
-      },
-      "zero_pii_verified": {
-        "type": "boolean",
-        "description": "Confirms strict GDPR / Zero-PII compliance (legal entities only, no personal data)."
-      },
-      "attribution": {
-        "type": "string",
-        "description": "Open data license attribution (DILA BODACC & DINUM)."
-      },
-      "ingested_at": {
-        "type": "string",
-        "description": "UTC ISO-8601 ingestion timestamp."
-      }
-    },
-    "required": [
-      "event_id",
-      "country",
-      "entity_id",
-      "legal_name",
-      "source",
-      "event_type",
-      "publication_date",
-      "zero_pii_verified"
-    ]
-  },
-  "views": {
-    "overview": {
-      "title": "Distress Signals Overview",
-      "transformation": {
-        "fields": [
-          "publication_date",
-          "event_date",
-          "entity_id",
-          "legal_name",
-          "event_type",
-          "entity.sector_code",
-          "entity.city",
-          "entity.region_or_dept",
-          "court_or_authority",
-          "source_url",
-          "zero_pii_verified"
-        ]
-      },
-      "display": {
-        "component": "table",
-        "properties": {
-          "publication_date": { "label": "Published", "format": "date" },
-          "event_date": { "label": "Event Date", "format": "date" },
-          "entity_id": { "label": "SIREN", "format": "text" },
-          "legal_name": { "label": "Company", "format": "text" },
-          "event_type": { "label": "Event Type", "format": "text" },
-          "entity.sector_code": { "label": "NAF", "format": "text" },
-          "entity.city": { "label": "City", "format": "text" },
-          "entity.region_or_dept": { "label": "Dept", "format": "text" },
-          "court_or_authority": { "label": "Court", "format": "text" },
-          "source_url": { "label": "BODACC", "format": "link" },
-          "zero_pii_verified": { "label": "Zero-PII", "format": "boolean" }
-        }
-      }
-    }
-  }
+    "actorSpecification":  1,
+    "fields":  {
+                   "$schema":  "http://json-schema.org/draft-07/schema#",
+                   "type":  "object",
+                   "properties":  {
+                                      "event_id":  {
+                                                       "type":  "string",
+                                                       "description":  "Deterministic SHA-256 hash uniquely identifying the insolvency event for idempotent deduplication."
+                                                   },
+                                      "country":  {
+                                                      "type":  "string",
+                                                      "description":  "ISO 3166-1 alpha-2 country code (FR)."
+                                                  },
+                                      "entity_id":  {
+                                                        "type":  "string",
+                                                        "description":  "9-digit French SIREN legal entity identifier."
+                                                    },
+                                      "legal_name":  {
+                                                         "type":  "string",
+                                                         "description":  "Official registered company name (dénomination sociale)."
+                                                     },
+                                      "source":  {
+                                                     "type":  "string",
+                                                     "description":  "Official registry source (BODACC)."
+                                                 },
+                                      "source_record_id":  {
+                                                               "type":  "string",
+                                                               "description":  "Original BODACC record identifier."
+                                                           },
+                                      "event_type":  {
+                                                         "type":  "string",
+                                                         "description":  "Normalized insolvency event type (e.g., LIQUIDATION_JUDICIAIRE, REDRESSEMENT_JUDICIAIRE, SAUVEGARDE, CLOTURE_INSUFFISANCE_ACTIF)."
+                                                     },
+                                      "event_date":  {
+                                                         "type":  "string",
+                                                         "description":  "Date of the court ruling or insolvency event (YYYY-MM-DD)."
+                                                     },
+                                      "publication_date":  {
+                                                               "type":  "string",
+                                                               "description":  "Official BODACC publication date (YYYY-MM-DD)."
+                                                           },
+                                      "court_or_authority":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Commercial court (Tribunal de Commerce) or authority issuing the notice."
+                                                             },
+                                      "raw_notice_label":  {
+                                                               "type":  "string",
+                                                               "description":  "Original French BODACC notice label."
+                                                           },
+                                      "source_url":  {
+                                                         "type":  "string",
+                                                         "description":  "Direct link to the official BODACC notice."
+                                                     },
+                                      "entity":  {
+                                                     "type":  "object",
+                                                     "description":  "DINUM-enriched legal entity metadata (Zero-PII).",
+                                                     "properties":  {
+                                                                        "legal_form_code":  {
+                                                                                                "type":  "string",
+                                                                                                "description":  "INSEE legal form code (catégorie juridique, e.g., 5710 for SAS)."
+                                                                                            },
+                                                                        "sector_code":  {
+                                                                                            "type":  "string",
+                                                                                            "description":  "French NAF / APE activity code (e.g., 62.01Z)."
+                                                                                        },
+                                                                        "admin_status":  {
+                                                                                             "type":  "string",
+                                                                                             "description":  "Administrative status (A = Active, C = Ceased)."
+                                                                                         },
+                                                                        "postal_code":  {
+                                                                                            "type":  "string",
+                                                                                            "description":  "Registered office postal code."
+                                                                                        },
+                                                                        "city":  {
+                                                                                     "type":  "string",
+                                                                                     "description":  "Registered office city."
+                                                                                 },
+                                                                        "region_or_dept":  {
+                                                                                               "type":  "string",
+                                                                                               "description":  "French department code (e.g., 38, 75)."
+                                                                                           },
+                                                                        "company_category":  {
+                                                                                                 "type":  "string",
+                                                                                                 "description":  "DINUM company size category (PME, ETI, GE)."
+                                                                                             },
+                                                                        "workforce_range":  {
+                                                                                                "type":  "string",
+                                                                                                "description":  "INSEE workforce bracket code (tranche_effectif_salarie)."
+                                                                                            }
+                                                                    }
+                                                 },
+                                      "zero_pii_verified":  {
+                                                                "type":  "boolean",
+                                                                "description":  "Confirms strict GDPR / Zero-PII compliance (legal entities only, no personal data)."
+                                                            },
+                                      "attribution":  {
+                                                          "type":  "string",
+                                                          "description":  "Open data license attribution (DILA BODACC \u0026 DINUM)."
+                                                      },
+                                      "ingested_at":  {
+                                                          "type":  "string",
+                                                          "description":  "UTC ISO-8601 ingestion timestamp."
+                                                      },
+                                      "distress_level":  {
+                                                             "type":  "integer",
+                                                             "description":  "Severity score from 1 (low) to 5 (critical/liquidation)."
+                                                         }
+                                  },
+                   "required":  [
+                                    "event_id",
+                                    "country",
+                                    "entity_id",
+                                    "legal_name",
+                                    "source",
+                                    "event_type",
+                                    "publication_date",
+                                    "zero_pii_verified"
+                                ]
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Distress Signals Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "publication_date",
+                                                                         "entity_id",
+                                                                         "legal_name",
+                                                                         "event_type",
+                                                                         "distress_level",
+                                                                         "entity.company_category",
+                                                                         "entity.sector_code",
+                                                                         "entity.region_or_dept",
+                                                                         "source_url"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "publication_date":  {
+                                                                                               "label":  "Published",
+                                                                                               "format":  "date"
+                                                                                           },
+                                                                      "event_date":  {
+                                                                                         "label":  "Event Date",
+                                                                                         "format":  "date"
+                                                                                     },
+                                                                      "entity_id":  {
+                                                                                        "label":  "SIREN",
+                                                                                        "format":  "text"
+                                                                                    },
+                                                                      "legal_name":  {
+                                                                                         "label":  "Company",
+                                                                                         "format":  "text"
+                                                                                     },
+                                                                      "event_type":  {
+                                                                                         "label":  "Event Type",
+                                                                                         "format":  "text"
+                                                                                     },
+                                                                      "entity.sector_code":  {
+                                                                                                 "label":  "NAF",
+                                                                                                 "format":  "text"
+                                                                                             },
+                                                                      "entity.city":  {
+                                                                                          "label":  "City",
+                                                                                          "format":  "text"
+                                                                                      },
+                                                                      "entity.region_or_dept":  {
+                                                                                                    "label":  "Dept",
+                                                                                                    "format":  "text"
+                                                                                                },
+                                                                      "court_or_authority":  {
+                                                                                                 "label":  "Court",
+                                                                                                 "format":  "text"
+                                                                                             },
+                                                                      "source_url":  {
+                                                                                         "label":  "BODACC",
+                                                                                         "format":  "link"
+                                                                                     },
+                                                                      "zero_pii_verified":  {
+                                                                                                "label":  "Zero-PII",
+                                                                                                "format":  "boolean"
+                                                                                            },
+                                                                      "distress_level":  {
+                                                                                             "label":  "Risk (1-5)",
+                                                                                             "format":  "number"
+                                                                                         },
+                                                                      "entity.company_category":  {
+                                                                                                      "label":  "Size",
+                                                                                                      "format":  "text"
+                                                                                                  }
+                                                                  }
+                                               }
+                               }
+              }
 }
